@@ -18,7 +18,7 @@ A real-time wildlife detection and monitoring system built with Flask and YOLOv9
 ![Home Page](Screenshots/Home.png)
 
 ### Dashboard
-![Dashboard](Screenshots/dashboard.png)
+![Dashboard](Screenshots/Dashboard.png)
 
 *Note: To add screenshots, create a `screenshots/` folder in the project root and save your home page and dashboard screenshots as `home_page.png` and `dashboard.png` respectively.*
 

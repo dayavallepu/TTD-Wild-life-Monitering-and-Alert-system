@@ -1,0 +1,258 @@
+<!-- templates/safety_guidelines.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Hero Section -->
+    <div class="text-center mb-12">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl mb-6">
+            <i class="fas fa-shield-alt text-white text-3xl"></i>
+        </div>
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">Pilgrim Safety Guidelines</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Essential safety protocols for pilgrims traveling through wildlife-prone areas</p>
+    </div>
+
+    <!-- Emergency Alert -->
+    <div class="bg-gradient-to-r from-red-600 to-orange-600 rounded-2xl p-6 text-white mb-8">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-exclamation-triangle text-3xl text-yellow-300"></i>
+                <div>
+                    <h3 class="text-xl font-bold">Emergency Alert System Active</h3>
+                    <p class="text-red-100">Follow instructions during wildlife alerts for your safety</p>
+                </div>
+            </div>
+            <div class="text-2xl font-bold bg-red-700 px-4 py-2 rounded-lg">
+                1077
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- General Guidelines -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <i class="fas fa-walking text-blue-600 mr-3"></i>
+                    General Safety Guidelines
+                </h2>
+                <div class="space-y-4">
+                    {% for guideline in [
+                        {'icon': 'clock', 'color': 'blue', 'title': 'Travel Timing', 'desc': 'Avoid traveling during dawn, dusk, and night when wildlife is most active'},
+                        {'icon': 'users', 'color': 'green', 'title': 'Group Travel', 'desc': 'Always travel in groups and stay together on designated routes'},
+                        {'icon': 'volume-up', 'color': 'purple', 'title': 'Noise Awareness', 'desc': 'Make reasonable noise while walking to alert animals of your presence'},
+                        {'icon': 'camera', 'color': 'orange', 'title': 'No Photography', 'desc': 'Do not stop to photograph wildlife - maintain safe distance'},
+                        {'icon': 'utensils', 'color': 'red', 'title': 'Food Safety', 'desc': 'Do not carry or consume food in open areas - it may attract animals'},
+                        {'icon': 'mobile-alt', 'color': 'indigo', 'title': 'Communication', 'desc': 'Keep mobile phones charged and emergency numbers saved'}
+                    ] %}
+                    <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition">
+                        <div class="w-12 h-12 bg-{{ guideline.color }}-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-{{ guideline.icon }} text-{{ guideline.color }}-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">{{ guideline.title }}</h4>
+                            <p class="text-gray-600 text-sm mt-1">{{ guideline.desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Animal-Specific Protocols -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <i class="fas fa-exclamation-triangle text-red-600 mr-3"></i>
+                    Animal-Specific Safety Protocols
+                </h2>
+                <div class="space-y-6">
+                    <!-- Elephant Protocol -->
+                    <div class="border-l-4 border-orange-500 bg-orange-50 p-4 rounded-r-lg">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-elephant text-orange-600 text-xl"></i>
+                            <h4 class="font-bold text-orange-800 text-lg">Elephant Encounters</h4>
+                        </div>
+                        <ul class="text-orange-700 text-sm space-y-2">
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-orange-500 mt-1"></i>
+                                <span>Do not run - move away slowly and quietly</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-orange-500 mt-1"></i>
+                                <span>Stay upwind so they can smell you</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-orange-500 mt-1"></i>
+                                <span>If charged, find elevated ground or thick vegetation</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Big Cat Protocol -->
+                    <div class="border-l-4 border-red-500 bg-red-50 p-4 rounded-r-lg">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-paw text-red-600 text-xl"></i>
+                            <h4 class="font-bold text-red-800 text-lg">Tiger/Lion Encounters</h4>
+                        </div>
+                        <ul class="text-red-700 text-sm space-y-2">
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-red-500 mt-1"></i>
+                                <span>Maintain eye contact but do not stare aggressively</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-red-500 mt-1"></i>
+                                <span>Back away slowly - do not turn your back</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-red-500 mt-1"></i>
+                                <span>Make yourself look larger by raising arms</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Bear Protocol -->
+                    <div class="border-l-4 border-yellow-500 bg-yellow-50 p-4 rounded-r-lg">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-paw text-yellow-600 text-xl"></i>
+                            <h4 class="font-bold text-yellow-800 text-lg">Bear Encounters</h4>
+                        </div>
+                        <ul class="text-yellow-700 text-sm space-y-2">
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-yellow-500 mt-1"></i>
+                                <span>Speak calmly and back away slowly</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-yellow-500 mt-1"></i>
+                                <span>Do not make sudden movements or run</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <i class="fas fa-arrow-right text-yellow-500 mt-1"></i>
+                                <span>If attacked, play dead and protect your neck</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Procedures -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <i class="fas fa-ambulance text-red-600 mr-3"></i>
+                    Emergency Procedures
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+                        <h4 class="font-semibold text-red-800 mb-3">During Alert</h4>
+                        <ul class="text-red-700 text-sm space-y-2">
+                            <li>Follow instructions from TTD staff</li>
+                            <li>Move to designated safe zones</li>
+                            <li>Stay in your vehicle if traveling</li>
+                            <li>Keep children close</li>
+                        </ul>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                        <h4 class="font-semibold text-blue-800 mb-3">After Alert</h4>
+                        <ul class="text-blue-700 text-sm space-y-2">
+                            <li>Wait for official clearance</li>
+                            <li>Do not venture into restricted areas</li>
+                            <li>Report any wildlife sightings</li>
+                            <li>Follow updated route instructions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-8">
+            <!-- Emergency Contacts -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Emergency Contacts</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-red-600"></i>
+                            <span class="text-red-800 font-medium">Forest Department</span>
+                        </div>
+                        <span class="font-bold text-red-700">1077</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-blue-600"></i>
+                            <span class="text-blue-800 font-medium">TTD Control Room</span>
+                        </div>
+                        <span class="font-bold text-blue-700">0877-2277777</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-ambulance text-green-600"></i>
+                            <span class="text-green-800 font-medium">Medical Emergency</span>
+                        </div>
+                        <span class="font-bold text-green-700">108</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-sms text-purple-600"></i>
+                            <span class="text-purple-800 font-medium">Emergency SMS</span>
+                        </div>
+                        <span class="font-bold text-purple-700">9490101100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Checklist -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Safety Checklist</h3>
+                <div class="space-y-3">
+                    {% for item in [
+                        'Emergency numbers saved',
+                        'Fully charged mobile phone',
+                        'First aid kit available',
+                        'Travel in groups',
+                        'Stay on marked routes',
+                        'Follow weather updates',
+                        'Carry water and snacks',
+                        'Wear appropriate footwear'
+                    ] %}
+                    <div class="flex items-center space-x-3">
+                        <div class="w-5 h-5 bg-green-100 border border-green-300 rounded flex items-center justify-center">
+                            <i class="fas fa-check text-green-600 text-xs"></i>
+                        </div>
+                        <span class="text-gray-700 text-sm">{{ item }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Alert System Info -->
+            <div class="bg-gradient-to-br from-blue-600 to-purple-700 rounded-2xl p-6 text-white">
+                <h3 class="text-lg font-bold mb-3">Alert System</h3>
+                <div class="space-y-3 text-blue-100 text-sm">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-bell"></i>
+                        <span>Voice alerts through speakers</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-traffic-light"></i>
+                        <span>Visual signals at checkpoints</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Important Notice -->
+    <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 mt-8">
+        <div class="flex items-start space-x-4">
+            <i class="fas fa-exclamation-circle text-yellow-600 text-2xl mt-1"></i>
+            <div>
+                <h3 class="text-lg font-bold text-yellow-800 mb-2">Important Notice</h3>
+                <p class="text-yellow-700">
+                    These guidelines are for your safety. TTD's wildlife monitoring system provides alerts, but pilgrim awareness and cooperation are essential for complete safety. 
+                    Always follow instructions from TTD staff and forest department personnel during your pilgrimage.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

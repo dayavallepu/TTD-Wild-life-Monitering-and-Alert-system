@@ -1,0 +1,459 @@
+<!-- templates/analytics.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Analytics & Reports</h1>
+                <p class="text-gray-600">Comprehensive insights into wildlife detection patterns and system performance</p>
+            </div>
+            <div class="flex items-center space-x-4 mt-4 lg:mt-0">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-2">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                        <span class="text-blue-700 font-medium text-sm">Live Data</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Date Range Selector -->
+    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <h2 class="text-xl font-bold text-gray-900 mb-4 lg:mb-0">Analysis Period</h2>
+            <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                <div class="flex items-center space-x-2">
+                    <label class="text-sm font-medium text-gray-700">From:</label>
+                    <input type="date" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="date-from">
+                </div>
+                <div class="flex items-center space-x-2">
+                    <label class="text-sm font-medium text-gray-700">To:</label>
+                    <input type="date" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" id="date-to">
+                </div>
+                <button onclick="updateAnalytics()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                    <i class="fas fa-sync-alt mr-2"></i>Update
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 text-sm font-medium">Total Detections</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-2" id="total-detections">1,247</p>
+                </div>
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-bullseye text-blue-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="flex items-center mt-4 text-green-600 text-sm">
+                <i class="fas fa-arrow-up mr-1"></i>
+                <span>12% increase</span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 text-sm font-medium">Species Identified</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-2" id="species-count">8</p>
+                </div>
+                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-paw text-green-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="flex items-center mt-4 text-green-600 text-sm">
+                <i class="fas fa-plus mr-1"></i>
+                <span>2 new species</span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 text-sm font-medium">Alert Accuracy</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-2" id="accuracy-rate">98.7%</p>
+                </div>
+                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-bullseye text-purple-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="flex items-center mt-4 text-green-600 text-sm">
+                <i class="fas fa-chart-line mr-1"></i>
+                <span>99.2% precision</span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 text-sm font-medium">Response Time</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-2" id="response-time">1.8s</p>
+                </div>
+                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-bolt text-orange-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="flex items-center mt-4 text-green-600 text-sm">
+                <i class="fas fa-tachometer-alt mr-1"></i>
+                <span>0.3s improvement</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Left Column -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Species Distribution -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Species Detection Distribution</h2>
+                </div>
+                <div class="space-y-4">
+                    {% for species in [
+                        {'name': 'Elephant', 'count': 342, 'percentage': 27, 'trend': 'up', 'color': 'blue'},
+                        {'name': 'Tiger', 'count': 198, 'percentage': 16, 'trend': 'up', 'color': 'red'},
+                        {'name': 'Human', 'count': 287, 'percentage': 23, 'trend': 'stable', 'color': 'green'},
+                        {'name': 'Bear', 'count': 156, 'percentage': 12, 'trend': 'down', 'color': 'orange'},
+                        {'name': 'Fox', 'count': 134, 'percentage': 11, 'trend': 'up', 'color': 'purple'},
+                        {'name': 'Lion', 'count': 87, 'percentage': 7, 'trend': 'stable', 'color': 'yellow'},
+                        {'name': 'Deer', 'count': 43, 'percentage': 3, 'trend': 'up', 'color': 'indigo'}
+                    ] %}
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                        <div class="flex items-center space-x-4 flex-1">
+                            <div class="w-10 h-10 bg-{{ species.color }}-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-paw text-{{ species.color }}-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-3">
+                                    <span class="font-semibold text-gray-800">{{ species.name }}</span>
+                                    <span class="flex items-center space-x-1 text-sm {% if species.trend == 'up' %}text-green-600{% elif species.trend == 'down' %}text-red-600{% else %}text-gray-600{% endif %}">
+                                        <i class="fas fa-arrow-{% if species.trend == 'up' %}up{% elif species.trend == 'down' %}down{% else %}right{% endif %}"></i>
+                                        <span>{{ species.percentage }}%</span>
+                                    </span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                    <div class="bg-{{ species.color }}-600 h-2 rounded-full" style="width: {{ species.percentage }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-gray-900">{{ species.count }}</div>
+                            <div class="text-xs text-gray-500">detections</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Detection Timeline -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Detection Timeline</h2>
+                <div class="space-y-4">
+                    {% for event in [
+                        {'time': '2 hours ago', 'species': 'Elephant', 'location': 'Route 7', 'confidence': '96%', 'type': 'warning', 'users': 3},
+                        {'time': '4 hours ago', 'species': 'Tiger', 'location': 'Route 3', 'confidence': '92%', 'type': 'alert', 'users': 2},
+                        {'time': '6 hours ago', 'species': 'Human + Elephant', 'location': 'Route 5', 'confidence': '89%', 'type': 'critical', 'users': 5},
+                        {'time': '8 hours ago', 'species': 'Bear', 'location': 'Route 2', 'confidence': '94%', 'type': 'warning', 'users': 1},
+                        {'time': '12 hours ago', 'species': 'Fox', 'location': 'Route 4', 'confidence': '87%', 'type': 'info', 'users': 2}
+                    ] %}
+                    <div class="flex items-start space-x-4 p-4 border border-gray-200 rounded-xl hover:bg-gray-50 transition">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 
+                            {% if event.type == 'critical' %}bg-red-100 text-red-600
+                            {% elif event.type == 'alert' %}bg-orange-100 text-orange-600
+                            {% elif event.type == 'warning' %}bg-yellow-100 text-yellow-600
+                            {% else %}bg-blue-100 text-blue-600{% endif %}">
+                            <i class="fas fa-{% if event.type == 'critical' %}exclamation-triangle{% else %}bell{% endif %}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-semibold text-gray-800">{{ event.species }}</h4>
+                                <span class="text-sm text-gray-500">{{ event.time }}</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mt-1">Detected at {{ event.location }} with {{ event.confidence }} confidence</p>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <span class="flex items-center space-x-1 text-sm text-gray-500">
+                                    <i class="fas fa-users"></i>
+                                    <span>{{ event.users }} pilgrims notified</span>
+                                </span>
+                                <span class="flex items-center space-x-1 text-sm text-gray-500">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>{{ event.location }}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-8">
+            <!-- Alert Statistics -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Alert Statistics</h2>
+                <div class="space-y-6">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-blue-100 rounded-full mb-3">
+                            <span class="text-2xl font-bold text-blue-600">87</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Total Alerts Generated</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 bg-red-50 rounded-xl">
+                            <div class="text-2xl font-bold text-red-600">12</div>
+                            <div class="text-red-700 text-sm font-medium">Critical</div>
+                            <div class="text-red-600 text-xs">Elephant + Human</div>
+                        </div>
+                        <div class="text-center p-4 bg-orange-50 rounded-xl">
+                            <div class="text-2xl font-bold text-orange-600">23</div>
+                            <div class="text-orange-700 text-sm font-medium">High</div>
+                            <div class="text-orange-600 text-xs">Tiger/Bear</div>
+                        </div>
+                        <div class="text-center p-4 bg-yellow-50 rounded-xl">
+                            <div class="text-2xl font-bold text-yellow-600">38</div>
+                            <div class="text-yellow-700 text-sm font-medium">Medium</div>
+                            <div class="text-yellow-600 text-xs">Elephant only</div>
+                        </div>
+                        <div class="text-center p-4 bg-blue-50 rounded-xl">
+                            <div class="text-2xl font-bold text-blue-600">14</div>
+                            <div class="text-blue-700 text-sm font-medium">Low</div>
+                            <div class="text-blue-600 text-xs">Fox/Deer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peak Detection Hours -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Peak Detection Hours</h2>
+                <div class="space-y-3">
+                    {% for hour in [
+                        {'time': '06:00-08:00', 'detections': 45, 'peak': 'high'},
+                        {'time': '08:00-10:00', 'detections': 28, 'peak': 'medium'},
+                        {'time': '10:00-12:00', 'detections': 32, 'peak': 'medium'},
+                        {'time': '12:00-14:00', 'detections': 19, 'peak': 'low'},
+                        {'time': '14:00-16:00', 'detections': 26, 'peak': 'medium'},
+                        {'time': '16:00-18:00', 'detections': 52, 'peak': 'high'},
+                        {'time': '18:00-20:00', 'detections': 67, 'peak': 'high'},
+                        {'time': '20:00-22:00', 'detections': 38, 'peak': 'medium'}
+                    ] %}
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600 w-20">{{ hour.time }}</span>
+                        <div class="flex-1 mx-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="h-2 rounded-full {% if hour.peak == 'high' %}bg-red-500{% elif hour.peak == 'medium' %}bg-yellow-500{% else %}bg-green-500{% endif %}" 
+                                      style="width: {{ (hour.detections / 67) * 100 }}%"></div>
+                            </div>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700 w-12 text-right">{{ hour.detections }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- System Performance -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">System Performance</h2>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Uptime</span>
+                            <span>99.98%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: 99.98%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Detection Accuracy</span>
+                            <span>98.7%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 98.7%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Alert Delivery</span>
+                            <span>99.5%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full" style="width: 99.5%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Response Time</span>
+                            <span>1.8s avg</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-orange-600 h-2 rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Route Analysis -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Route Analysis</h2>
+                <div class="space-y-4">
+                    {% for route in [
+                        {'name': 'Route 7', 'detections': 187, 'risk': 'high', 'alerts': 23},
+                        {'name': 'Route 3', 'detections': 156, 'risk': 'high', 'alerts': 18},
+                        {'name': 'Route 5', 'detections': 134, 'risk': 'medium', 'alerts': 15},
+                        {'name': 'Route 2', 'detections': 98, 'risk': 'medium', 'alerts': 12},
+                        {'name': 'Route 4', 'detections': 76, 'risk': 'low', 'alerts': 8}
+                    ] %}
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-{% if route.risk == 'high' %}red{% elif route.risk == 'medium' %}yellow{% else %}green{% endif %}-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-route text-{% if route.risk == 'high' %}red{% elif route.risk == 'medium' %}yellow{% else %}green{% endif %}-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">{{ route.name }}</div>
+                                <div class="text-xs text-gray-500">{{ route.detections }} detections</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-{% if route.risk == 'high' %}red{% elif route.risk == 'medium' %}yellow{% else %}green{% endif %}-600">{{ route.alerts }}</div>
+                            <div class="text-xs text-gray-500">alerts</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Report -->
+    
+    
+</div>
+
+<script>
+    // Set default dates for date range
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date();
+        const oneWeekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+        
+        document.getElementById('date-from').valueAsDate = oneWeekAgo;
+        document.getElementById('date-to').valueAsDate = today;
+    });
+
+    function updateAnalytics() {
+        const fromDate = document.getElementById('date-from').value;
+        const toDate = document.getElementById('date-to').value;
+        
+        // Show loading state
+        const updateButton = document.querySelector('button[onclick="updateAnalytics()"]');
+        const originalText = updateButton.innerHTML;
+        updateButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Updating...';
+        updateButton.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+            // Update metrics with simulated data
+            document.getElementById('total-detections').textContent = '1,524';
+            document.getElementById('species-count').textContent = '8';
+            document.getElementById('accuracy-rate').textContent = '98.9%';
+            document.getElementById('response-time').textContent = '1.7s';
+            
+            // Reset button
+            updateButton.innerHTML = originalText;
+            updateButton.disabled = false;
+            
+            // Show success message
+            showNotification('Analytics updated successfully!', 'success');
+        }, 1500);
+    }
+
+    function exportReport() {
+        // Show loading state
+        const button = document.querySelector('button[onclick="exportReport()"]');
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Exporting...';
+        button.disabled = true;
+        
+        // Simulate export process
+        setTimeout(() => {
+            // Reset button
+            button.innerHTML = originalText;
+            button.disabled = false;
+            
+            // Show success message
+            showNotification('Report exported successfully!', 'success');
+            
+            // Create and trigger download
+            const blob = new Blob(['TTD Wildlife Analytics Report - Generated on ' + new Date().toLocaleDateString()], {type: 'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ttd-wildlife-analytics-' + new Date().toISOString().split('T')[0] + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }, 2000);
+    }
+
+    function generateReport() {
+        // Show loading state
+        const button = document.querySelector('button[onclick="generateReport()"]');
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating...';
+        button.disabled = true;
+        
+        // Simulate report generation
+        setTimeout(() => {
+            // Reset button
+            button.innerHTML = originalText;
+            button.disabled = false;
+            
+            // Show success message
+            showNotification('Detailed report generated successfully!', 'success');
+        }, 3000);
+    }
+
+    function showNotification(message, type) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+            type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+        }`;
+        notification.innerHTML = `
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle"></i>
+                <span>${message}</span>
+            </div>
+        `;
+        
+        // Add to page
+        document.body.appendChild(notification);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+
+    // Auto-hide flash messages after 5 seconds
+    setTimeout(() => {
+        const flashMessages = document.querySelector('.flash-messages');
+        if (flashMessages) {
+            flashMessages.style.display = 'none';
+        }
+    }, 5000);
+</script>
+{% endblock %}

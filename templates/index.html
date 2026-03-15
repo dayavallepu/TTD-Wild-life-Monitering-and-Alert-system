@@ -1,0 +1,182 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="min-h-[80vh] flex items-center">
+    <div class="max-w-6xl mx-auto text-center">
+        <div class="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <i class="fas fa-shield-alt"></i>
+            <span>TTD Pilgrim Safety Initiative</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
+            REAL-TIME <span class="gradient-text">WILDLIFE</span> MONITORING
+        </h1>
+        <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Advanced AI-powered system ensuring pilgrim safety on TTD routes through real-time wildlife detection and instant alert mechanisms.
+        </p>
+        
+        {% if 'user_id' not in session %}
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <a href="{{ url_for('register') }}" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <i class="fas fa-rocket mr-2"></i>Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-xl font-semibold text-lg hover:border-blue-500 hover:text-blue-600 transition-all">
+                <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Stats Bar -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="text-2xl font-bold text-blue-600 mb-2">{{ detection_stats.total_detections }}+</div>
+                <div class="text-gray-600 text-sm">Animals Detected</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="text-2xl font-bold text-green-600 mb-2">24/7</div>
+                <div class="text-gray-600 text-sm">Monitoring</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="text-2xl font-bold text-purple-600 mb-2">{{ detection_stats.animals_detected|length }}+</div>
+                <div class="text-gray-600 text-sm">Species Tracked</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                <div class="text-2xl font-bold text-orange-600 mb-2">More than 90%</div>
+                <div class="text-gray-600 text-sm">Accuracy Rate</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Advanced Safety Features</h2>
+            <p class="text-gray-600 text-lg">Protecting pilgrims with cutting-edge technology</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-brain text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">AI-Powered Detection</h3>
+                <p class="text-gray-600">YOLOv9 model trained specifically for TTD route wildlife including elephants, tigers, and bears with More than 90% accuracy.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-bell text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Real-Time Alerts</h3>
+                <p class="text-gray-600">Instant voice and visual notifications when wildlife is detected near pilgrim routes with threat level assessment.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 card-hover">
+                <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-shield-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Pilgrim Safety</h3>
+                <p class="text-gray-600">Proactive wildlife monitoring to prevent human-animal conflicts and ensure safe pilgrimage experience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Monitoring Section -->
+<section class="py-16 bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl my-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Wildlife Being Monitored</h2>
+            <p class="text-gray-600 text-lg">Comprehensive coverage of species found along TTD pilgrim routes</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {% for animal in ['Elephant', 'Tiger', 'Lion', 'Bear', 'Fox', 'Human'] %}
+            <div class="bg-white p-6 rounded-xl shadow-md text-center group hover:shadow-lg transition">
+                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                    <i class="fas fa-{{ 'paw' if animal != 'Human' else 'user' }} text-white text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800">{{ animal }}</h4>
+                <div class="w-8 h-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto mt-2"></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- System Overview -->
+<section class="py-16">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">TTD Pilgrim Route Protection System</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-check text-green-600 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Real-time Video Analysis</h4>
+                            <p class="text-gray-600">Continuous monitoring of camera feeds along critical pilgrim routes</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-check text-green-600 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Instant Alert System</h4>
+                            <p class="text-gray-600">Notifications including voice alerts</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="fas fa-check text-green-600 text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Emergency Protocols</h4>
+                            <p class="text-gray-600">Automated safety procedures and emergency response coordination</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gradient-to-br from-blue-600 to-purple-700 p-8 rounded-2xl text-white">
+                <h3 class="text-2xl font-bold mb-4">System Objectives</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-center space-x-3">
+                        <i class="fas fa-bullseye text-yellow-300"></i>
+                        <span>Prevent human-wildlife conflicts</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <i class="fas fa-chart-line text-green-300"></i>
+                        <span>Monitor wildlife movement patterns</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <i class="fas fa-exclamation-triangle text-red-300"></i>
+                        <span>Early warning system for pilgrims</span>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Auto-hide flash messages after 5 seconds
+    setTimeout(() => {
+        const flashMessages = document.querySelector('.flash-messages');
+        if (flashMessages) {
+            flashMessages.style.display = 'none';
+        }
+    }, 5000);
+</script>
+{% endblock %}

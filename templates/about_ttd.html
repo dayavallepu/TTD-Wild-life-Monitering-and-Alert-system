@@ -1,0 +1,222 @@
+<!-- templates/about_ttd.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Hero Section -->
+    <div class="text-center mb-12">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl mb-6">
+            <i class="fas fa-mountain text-white text-3xl"></i>
+        </div>
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">About Tirumala Tirupati Devasthanams</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Preserving spiritual heritage while ensuring pilgrim safety through technological innovation</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="grid lg:grid-cols-3 gap-8 mb-12">
+        <!-- Left Column -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Introduction -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-history text-blue-600 mr-3"></i>
+                    Spiritual Heritage
+                </h2>
+                <div class="prose prose-lg text-gray-600">
+                    <p class="mb-4">
+                        <strong>Tirumala Tirupati Devasthanams (TTD)</strong> is the trust board that manages the temples and pilgrim facilities 
+                        at Tirumala and Tirupati in Andhra Pradesh, India. The TTD manages the wealth and operations of one of the world's 
+                        richest religious institutions - the Sri Venkateswara Swamy Temple.
+                    </p>
+                    <p class="mb-4">
+                        Every year, millions of pilgrims undertake the sacred journey to Tirumala, traversing through forest routes 
+                        that are home to diverse wildlife. The safety and well-being of these pilgrims is TTD's foremost priority.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Wildlife Monitoring Initiative -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-shield-alt text-green-600 mr-3"></i>
+                    Wildlife Safety Initiative
+                </h2>
+                <div class="prose prose-lg text-gray-600">
+                    <p class="mb-4">
+                        In response to increasing human-wildlife encounters along pilgrim routes, TTD has launched an advanced 
+                        AI-powered wildlife monitoring system to ensure pilgrim safety while respecting the natural habitat.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-eye text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">24/7 Monitoring</h4>
+                                <p class="text-sm text-gray-600 mt-1">Continuous surveillance of critical pilgrim routes</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-bell text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Instant Alerts</h4>
+                                <p class="text-sm text-gray-600 mt-1">Real-time notifications for wildlife presence</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-brain text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">AI Technology</h4>
+                                <p class="text-sm text-gray-600 mt-1">Advanced YOLOv9 detection algorithms</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-users text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Pilgrim Safety</h4>
+                                <p class="text-sm text-gray-600 mt-1">Protecting devotees on their spiritual journey</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TTD Mission -->
+            <div class="bg-gradient-to-br from-blue-600 to-purple-700 rounded-2xl p-8 text-white">
+                <h2 class="text-2xl font-bold mb-4">TTD Mission & Vision</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-dharmachakra text-yellow-300 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold">Spiritual Service</h4>
+                            <p class="text-blue-100 text-sm mt-1">Providing seamless darshan experiences to millions of devotees</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-heart text-red-300 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold">Pilgrim Welfare</h4>
+                            <p class="text-blue-100 text-sm mt-1">Ensuring safety, comfort, and well-being of all visitors</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-leaf text-green-300 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold">Environmental Harmony</h4>
+                            <p class="text-blue-100 text-sm mt-1">Balancing spiritual activities with ecological conservation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-8">
+            <!-- Quick Facts -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">TTD at a Glance</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span class="text-gray-600">Annual Pilgrims</span>
+                        <span class="font-bold text-blue-600">20-30 Million</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span class="text-gray-600">Forest Area</span>
+                        <span class="font-bold text-green-600">2,800+ acres</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span class="text-gray-600">Camera Systems</span>
+                        <span class="font-bold text-purple-600">50+ Units</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span class="text-gray-600">Routes Monitored</span>
+                        <span class="font-bold text-orange-600">8 Major Routes</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Contact TTD</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                        <i class="fas fa-phone text-blue-600"></i>
+                        <div>
+                            <div class="font-semibold text-blue-800">Emergency Helpline</div>
+                            <div class="text-blue-600 text-sm">1077 / 0877-2277777</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                        <i class="fas fa-envelope text-green-600"></i>
+                        <div>
+                            <div class="font-semibold text-green-800">Email</div>
+                            <div class="text-green-600 text-sm">ttd-wildlife@tirumala.org</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
+                        <i class="fas fa-globe text-purple-600"></i>
+                        <div>
+                            <div class="font-semibold text-purple-800">Website</div>
+                            <div class="text-purple-600 text-sm">www.tirumala.org</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Protocols -->
+            <div class="bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl p-6 text-white">
+                <h3 class="text-lg font-bold mb-3">Emergency Response</h3>
+                <div class="space-y-2 text-red-100 text-sm">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>24/7 Forest Department Coordination</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-ambulance"></i>
+                        <span>Emergency Medical Response Teams</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Public Address System Alerts</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Designated Safe Zones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wildlife Species Section -->
+    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Protected Wildlife Species in TTD Forests</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {% for animal in [
+                {'name': 'Indian Elephant', 'icon': 'elephant', 'status': 'Protected', 'color': 'blue'},
+                {'name': 'Bengal Tiger', 'icon': 'paw', 'status': 'Endangered', 'color': 'red'},
+                {'name': 'Indian Lion', 'icon': 'paw', 'status': 'Vulnerable', 'color': 'orange'},
+                {'name': 'Sloth Bear', 'icon': 'paw', 'status': 'Vulnerable', 'color': 'yellow'},
+                {'name': 'Indian Fox', 'icon': 'paw', 'status': 'Least Concern', 'color': 'green'},
+                {'name': 'Spotted Deer', 'icon': 'paw', 'status': 'Protected', 'color': 'blue'},
+                {'name': 'Bonnet Macaque', 'icon': 'paw', 'status': 'Least Concern', 'color': 'green'},
+                {'name': 'Wild Boar', 'icon': 'paw', 'status': 'Protected', 'color': 'blue'}
+            ] %}
+            <div class="text-center group hover:transform hover:-translate-y-1 transition duration-200">
+                <div class="w-16 h-16 bg-{{ animal.color }}-100 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-{{ animal.color }}-200 transition">
+                    <i class="fas fa-{{ animal.icon }} text-{{ animal.color }}-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 text-sm">{{ animal.name }}</h4>
+                <span class="text-xs text-{{ animal.color }}-600 font-medium">{{ animal.status }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

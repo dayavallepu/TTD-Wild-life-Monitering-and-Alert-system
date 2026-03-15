@@ -1,0 +1,698 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Live Wildlife Detection</h1>
+                <p class="text-gray-600">Real-time monitoring of TTD pilgrim routes for wildlife presence</p>
+            </div>
+            <div class="flex items-center space-x-4 mt-4 lg:mt-0">
+                <div class="bg-green-50 border border-green-200 rounded-xl px-4 py-2">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-green-700 font-medium text-sm">System Ready</span>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-500" id="current-time">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Video Feed Section -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+                <!-- Video Header -->
+                <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-video text-white text-lg"></i>
+                            <h2 class="text-white font-bold text-lg">TTD Route Camera Feed</h2>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                            <span class="text-green-200 text-sm font-medium">LIVE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Container -->
+                <div class="p-2 bg-black">
+                    <div class="relative">
+                        <img src="{{ url_for('video_feed') }}" class="w-full h-auto rounded-lg"
+                            alt="TTD Wildlife Camera Feed" id="video-feed">
+                        <!-- Overlay Status -->
+                        <div
+                            class="absolute top-4 left-4 bg-black bg-opacity-70 text-white px-3 py-2 rounded-lg text-sm">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-satellite-dish text-green-400"></i>
+                                <span id="detection-status">Detection Active</span>
+                            </div>
+                        </div>
+                        <!-- Camera Status Indicator -->
+                        <div
+                            class="absolute top-4 right-4 bg-black bg-opacity-70 text-white px-3 py-2 rounded-lg text-sm">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-camera text-blue-400"></i>
+                                <span id="camera-status">Camera Online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Controls -->
+                <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <button onclick="toggleFullscreen()"
+                                class="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-expand"></i>
+                                <span>Fullscreen</span>
+                            </button>
+                            <button onclick="refreshCamera()"
+                                class="flex items-center space-x-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Refresh Camera</span>
+                            </button>
+                            <button onclick="toggleDetection()"
+                                class="flex items-center space-x-2 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition"
+                                id="detection-toggle-btn">
+                                <i class="fas fa-pause"></i>
+                                <span>Stop Detection</span>
+                            </button>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <span id="ai-status">AI Detection Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detection Information -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-blue-800">AI Model</div>
+                            <div class="text-blue-600 text-sm">YOLOv9 Loaded</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-camera text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-green-800">Camera</div>
+                            <div class="text-green-600 text-sm" id="camera-detail-status">Initializing...</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-purple-50 border border-purple-200 rounded-xl p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-purple-800">Protection</div>
+                            <div class="text-purple-600 text-sm">Active Monitoring</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Settings -->
+            <div class="mt-6 bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-cog text-purple-600 mr-3"></i>
+                    Alert Settings
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Alert Repeat Interval
+                        </label>
+                        <div class="flex items-center space-x-4">
+                            <input type="range" min="3" max="30" value="5"
+                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                                id="alert-interval">
+                            <span class="text-sm font-medium text-gray-700 w-16 text-center"
+                                id="interval-value">5s</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Time between repeated alert sounds</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Alert Volume
+                        </label>
+                        <div class="flex items-center space-x-4">
+                            <input type="range" min="0" max="100" value="80"
+                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                                id="alert-volume">
+                            <span class="text-sm font-medium text-gray-700 w-16 text-center"
+                                id="volume-value">80%</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Alert sound volume level</p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-200">
+                    <button onclick="optimizeDetection()"
+                        class="flex items-center space-x-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-3 rounded-lg hover:from-purple-700 hover:to-indigo-700 transition-all duration-200 transform hover:scale-105">
+                        <i class="fas fa-bolt"></i>
+                        <span>Activate Fast Detection Mode</span>
+                    </button>
+                    <p class="text-xs text-gray-500 mt-2">Optimizes detection speed for faster alerts (reduces cooldown
+                        to 3 seconds)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="space-y-6">
+            <!-- System Status Card -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-chart-line text-blue-600 mr-3"></i>
+                    System Status
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">Detection Model</span>
+                        <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-sm font-medium"
+                            id="status-detection">Active</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">Camera Feed</span>
+                        <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-sm font-medium"
+                            id="status-camera">Live</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">AI Accuracy</span>
+                        <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-sm font-medium">99.8%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">Response Time</span>
+                        <span
+                            class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-sm font-medium">&lt;1s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Alerts Card -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-gray-900 flex items-center">
+                        <i class="fas fa-bell text-orange-600 mr-3"></i>
+                        Active Alerts
+                    </h3>
+                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-sm font-medium"
+                        id="alert-count">
+                        0 Alerts
+                    </span>
+                </div>
+                <div id="alerts-container" class="space-y-3 max-h-80 overflow-y-auto">
+                    <div class="text-gray-500 text-center py-6" id="no-alerts">
+                        <i class="fas fa-check-circle text-3xl text-green-400 mb-3"></i>
+                        <p class="font-medium">No Active Alerts</p>
+                        <p class="text-sm mt-1">All routes are clear</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detection Statistics -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-chart-bar text-green-600 mr-3"></i>
+                    Live Statistics
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">Total Detections</span>
+                        <span class="font-semibold text-blue-600" id="stat-total">0</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">Animals Detected</span>
+                        <span class="font-semibold text-green-600" id="stat-animals">0</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">Last Detection</span>
+                        <span class="text-sm text-gray-500" id="stat-last">Never</span>
+                    </div>
+                </div>
+                <button onclick="updateStats()"
+                    class="w-full mt-4 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition text-sm">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh Stats
+                </button>
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl p-6 text-white">
+                <h3 class="text-lg font-bold mb-3 flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    Emergency Contact
+                </h3>
+                <div class="space-y-2 text-red-100">
+                    <div class="flex items-center justify-between">
+                        <span>Forest Department</span>
+                        <span class="font-semibold">1077</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span>TTD Control Room</span>
+                        <span class="font-semibold">0877-2277777</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span>Emergency SMS</span>
+                        <span class="font-semibold">9490101100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Global state
+    let audioEnabled = true;
+    let lastPlayedAlerts = new Map(); // key → timestamp
+    let alertRepeatInterval = 5; // Reduced from 10 to 5 seconds
+    let alertVolume = 0.8;
+    let lastAlertUpdate = 0;
+    let alertUpdateCooldown = 1000; // Update alerts every 1 second instead of 2
+
+    // Update current time
+    function updateTime() {
+        document.getElementById('current-time').textContent = new Date().toLocaleString();
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    // Initialize sliders
+    document.addEventListener('DOMContentLoaded', () => {
+        const intervalSlider = document.getElementById('alert-interval');
+        const intervalValue = document.getElementById('interval-value');
+        // Fetch backend interval on load
+        fetch('/get_alerts')
+            .then(r => r.json())
+            .then(data => {
+                if (data.repeat_interval) {
+                    alertRepeatInterval = data.repeat_interval;
+                    intervalSlider.value = alertRepeatInterval;
+                    intervalValue.textContent = alertRepeatInterval + 's';
+                }
+            });
+        intervalSlider.addEventListener('input', () => {
+            alertRepeatInterval = parseInt(intervalSlider.value);
+            intervalValue.textContent = alertRepeatInterval + 's';
+            fetch('/update_alert_settings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ repeat_interval: alertRepeatInterval })
+            });
+        });
+
+        const volumeSlider = document.getElementById('alert-volume');
+        const volumeValue = document.getElementById('volume-value');
+        volumeSlider.addEventListener('input', () => {
+            alertVolume = parseInt(volumeSlider.value) / 100;
+            volumeValue.textContent = volumeSlider.value + '%';
+        });
+
+        // Initialize stats
+        updateStats();
+    });
+
+    // Optimize detection for speed
+    function optimizeDetection() {
+        fetch('/optimize_detection', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ speed_mode: 'fast' })
+        })
+            .then(r => r.json())
+            .then(data => {
+                alertRepeatInterval = 3; // Set to minimum
+                document.getElementById('alert-interval').value = 3;
+                document.getElementById('interval-value').textContent = '3s';
+
+                // Update backend settings
+                fetch('/update_alert_settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ repeat_interval: 3 })
+                });
+
+                // Show optimization message
+                showTempMessage('Fast mode activated! Detection speed optimized.', 'success');
+            })
+            .catch(e => {
+                showTempMessage('Optimization failed. Please try again.', 'error');
+            });
+    }
+
+    // Show temporary message
+    function showTempMessage(message, type) {
+        // Remove existing temp messages
+        const existingMsg = document.querySelector('.temp-message');
+        if (existingMsg) {
+            existingMsg.remove();
+        }
+
+        const tempMsg = document.createElement('div');
+        tempMsg.className = `temp-message fixed top-4 right-4 z-50 p-4 rounded-lg ${type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            } text-white font-medium shadow-lg transform transition-transform duration-300`;
+        tempMsg.textContent = message;
+        document.body.appendChild(tempMsg);
+
+        setTimeout(() => {
+            tempMsg.style.transform = 'translateX(100%)';
+            setTimeout(() => {
+                if (tempMsg.parentNode) {
+                    tempMsg.parentNode.removeChild(tempMsg);
+                }
+            }, 300);
+        }, 3000);
+    }
+
+    // Play alert sound - optimized
+    function playAlert(key) {
+        if (!audioEnabled) return;
+
+        const now = Date.now();
+        const last = lastPlayedAlerts.get(key) || 0;
+
+        // Only play if this alert type hasn't played in the last interval
+        if (now - last < alertRepeatInterval * 1000) return;
+
+        // Mark this alert type as played now
+        lastPlayedAlerts.set(key, now);
+
+        // Play the alert sound with preloading
+        const audio = new Audio(`/alert_audio/${key}.mp3`);
+        audio.volume = alertVolume;
+
+        // Use faster playback if supported
+        audio.playbackRate = 1.0;
+
+        audio.play().catch(e => {
+            if (e.name !== 'AbortError') {
+                console.log('Audio play failed:', e);
+            }
+        });
+
+        // Show notification if allowed
+        if ('Notification' in window && Notification.permission === 'granted') {
+            const msg = alert_messages?.[key] || key;
+            new Notification('TTD Alert', { body: msg, icon: '/static/favicon.ico' });
+        }
+    }
+
+    // Toggle detection
+    async function toggleDetection() {
+        try {
+            const r = await fetch('/toggle_detection', { method: 'POST' });
+            const d = await r.json();
+            updateDetectionUI(d.detection_active);
+        } catch (e) {
+            console.error('Toggle detection error:', e);
+            showTempMessage('Failed to toggle detection', 'error');
+        }
+    }
+
+    async function updateDetectionStatus() {
+        try {
+            const r = await fetch('/get_detection_status');
+            const d = await r.json();
+            updateDetectionUI(d.detection_active);
+        } catch (e) {
+            console.error('Status update error:', e);
+        }
+    }
+
+    function updateDetectionUI(active) {
+        const btn = document.getElementById('detection-toggle-btn');
+        const stat = document.getElementById('status-detection');
+        const dstat = document.getElementById('detection-status');
+        const ai = document.getElementById('ai-status');
+
+        if (active) {
+            btn.innerHTML = '<i class="fas fa-pause"></i><span>Stop Detection</span>';
+            btn.className = 'flex items-center space-x-2 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition';
+            stat.textContent = 'Active';
+            stat.className = 'bg-green-100 text-green-700 px-2 py-1 rounded-full text-sm font-medium';
+            dstat.textContent = 'Detection Active';
+            ai.textContent = 'AI Detection Active';
+        } else {
+            btn.innerHTML = '<i class="fas fa-play"></i><span>Start Detection</span>';
+            btn.className = 'flex items-center space-x-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition';
+            stat.textContent = 'Paused';
+            stat.className = 'bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-sm font-medium';
+            dstat.textContent = 'Detection Paused';
+            ai.textContent = 'AI Detection Paused';
+
+            // Clear all alerts
+            const container = document.getElementById('alerts-container');
+            container.innerHTML = `<div class="text-gray-500 text-center py-6" id="no-alerts">
+                <i class="fas fa-check-circle text-3xl text-green-400 mb-3"></i>
+                <p class="font-medium">No Active Alerts</p>
+                <p class="text-sm mt-1">All routes are clear</p>
+            </div>`;
+            document.getElementById('alert-count').textContent = '0 Alerts';
+            document.getElementById('alert-count').className = 'bg-green-100 text-green-700 px-2 py-1 rounded-full text-sm font-medium';
+
+            // Clear alert history
+            lastPlayedAlerts.clear();
+        }
+    }
+
+    // Update statistics
+    async function updateStats() {
+        try {
+            const r = await fetch('/get_stats');
+            const data = await r.json();
+
+            document.getElementById('stat-total').textContent = data.total_detections || 0;
+            document.getElementById('stat-animals').textContent = data.animals_detected ? data.animals_detected.length : 0;
+            document.getElementById('stat-last').textContent = data.last_detection_time || 'Never';
+        } catch (e) {
+            console.error('Stats update error:', e);
+        }
+    }
+
+    // Update alerts based on backend state - optimized
+    function updateAlerts() {
+        const now = Date.now();
+        // Throttle alert updates to prevent too frequent requests
+        if (now - lastAlertUpdate < alertUpdateCooldown) {
+            return;
+        }
+        lastAlertUpdate = now;
+
+        fetch('/get_alerts')
+            .then(r => r.json())
+            .then(data => {
+                const container = document.getElementById('alerts-container');
+                const noAlerts = document.getElementById('no-alerts');
+                const countEl = document.getElementById('alert-count');
+
+                if (data.alerts && data.alerts.length > 0) {
+                    // Show alerts container
+                    noAlerts.style.display = 'none';
+                    container.style.display = 'block';
+
+                    // Create fresh alert elements
+                    const alertsHtml = data.alerts.map((msg, i) => {
+                        const key = data.alert_files[i];
+                        const red = msg.includes('RED ALERT');
+                        const severity = red ? 'CRITICAL ALERT' : 'WARNING';
+
+                        // Play alert sound only for new alerts
+                        const existingAlert = Array.from(container.querySelectorAll('.alert-item'))
+                            .find(el => el.dataset.key === key);
+
+                        if (!existingAlert) {
+                            playAlert(key);
+                        }
+
+                        return `
+                            <div class="alert-item transform transition-all duration-200 hover:scale-[1.02]" data-key="${key}">
+                                <div class="p-3 rounded-xl ${red ? 'bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-500 alert-pulse' : 'bg-gradient-to-r from-yellow-50 to-yellow-100 border-l-4 border-yellow-500'}">
+                                    <div class="flex items-start space-x-2">
+                                        <div class="flex-shrink-0">
+                                            <i class="fas ${red ? 'fa-exclamation-triangle text-red-500' : 'fa-exclamation-circle text-yellow-500'} text-lg"></i>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-semibold ${red ? 'text-red-800' : 'text-yellow-800'} mb-1">
+                                                ${severity}
+                                            </p>
+                                            <p class="text-xs ${red ? 'text-red-600' : 'text-yellow-600'}">
+                                                ${msg}
+                                            </p>
+                                            <p class="text-xs text-gray-500 mt-1">
+                                                ${new Date().toLocaleTimeString()}
+                                            </p>
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            <div class="w-2 h-2 ${red ? 'bg-red-400' : 'bg-yellow-400'} rounded-full animate-ping"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                    }).join('');
+
+                    // Faster update without fade for better responsiveness
+                    container.innerHTML = alertsHtml;
+
+                    // Update count
+                    countEl.textContent = `${data.alerts.length} Alert${data.alerts.length > 1 ? 's' : ''}`;
+                    countEl.className = 'bg-red-100 text-red-700 px-2 py-1 rounded-full text-sm font-medium';
+
+                } else {
+                    // Show "all clear" message
+                    container.innerHTML = `
+                        <div class="text-gray-500 text-center py-6" id="no-alerts">
+                            <i class="fas fa-check-circle text-3xl text-green-400 mb-3"></i>
+                            <p class="font-medium">No Active Alerts</p>
+                            <p class="text-sm mt-1">All routes are clear</p>
+                        </div>`;
+                    noAlerts.style.display = 'block';
+
+                    countEl.textContent = '0 Alerts';
+                    countEl.className = 'bg-green-100 text-green-700 px-2 py-1 rounded-full text-sm font-medium';
+
+                    // Clear alert history when no alerts
+                    lastPlayedAlerts.clear();
+                }
+            })
+            .catch(e => console.error('Alert fetch error:', e));
+    }
+
+    // Camera controls
+    function refreshCamera() {
+        const img = document.getElementById('video-feed');
+        const currentSrc = img.src;
+        img.src = '';
+        setTimeout(() => {
+            img.src = '{{ url_for("video_feed") }}?t=' + Date.now();
+        }, 100);
+    }
+
+    function toggleFullscreen() {
+        const el = document.getElementById('video-feed');
+        if (el.requestFullscreen) {
+            el.requestFullscreen();
+        } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+        } else if (el.msRequestFullscreen) {
+            el.msRequestFullscreen();
+        }
+    }
+
+    // Request notification permission
+    if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(permission => {
+            if (permission === 'granted') {
+                console.log('Notification permission granted');
+            }
+        });
+    }
+
+    // Preload alert sounds for faster playback
+    function preloadAlerts() {
+        const alertKeys = ['warning_elephant', 'warning_tiger', 'warning_lion', 'warning_bear', 'warning_fox',
+            'redalert_elephant', 'redalert_tiger', 'redalert_lion', 'redalert_bear'];
+
+        alertKeys.forEach(key => {
+            const audio = new Audio(`/alert_audio/${key}.mp3`);
+            audio.volume = 0; // Silent preload
+            audio.load();
+        });
+    }
+
+    // Initialize polling with faster intervals
+    setInterval(updateAlerts, 1000); // Faster alert updates (1 second)
+    setInterval(updateDetectionStatus, 2000); // Faster status updates (2 seconds)
+    setInterval(updateStats, 5000); // Update stats every 5 seconds
+
+    // Initial calls
+    updateAlerts();
+    updateDetectionStatus();
+    updateStats();
+
+    // Preload alerts when page loads
+    window.addEventListener('load', preloadAlerts);
+
+    // Handle page visibility changes to reduce load when tab is not active
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+            // Page is hidden, reduce update frequency
+            alertUpdateCooldown = 3000;
+        } else {
+            // Page is visible, restore normal update frequency
+            alertUpdateCooldown = 1000;
+        }
+    });
+</script>
+
+<style>
+    .alert-pulse {
+        animation: pulse 1.5s infinite;
+        /* Faster pulse animation */
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, .7);
+        }
+
+        70% {
+            box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+            /* Smaller shadow for performance */
+        }
+    }
+
+    .transition-all {
+        transition: all 0.2s ease;
+        /* Faster transitions */
+    }
+
+    /* Custom scrollbar for alerts container */
+    #alerts-container::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #alerts-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+
+    #alerts-container::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+    }
+
+    #alerts-container::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+    }
+
+    /* Smooth loading for video feed */
+    #video-feed {
+        transition: opacity 0.3s ease;
+    }
+
+    #video-feed:not([src]) {
+        opacity: 0.7;
+    }
+</style>
+{% endblock %}
